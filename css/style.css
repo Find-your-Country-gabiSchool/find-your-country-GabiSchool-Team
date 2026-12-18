@@ -1,74 +1,179 @@
+
+/* General Reset */
 * {
     margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
+/* Page */
 body {
     font-family: 'Arial', sans-serif;
-    background-color: #dce3ee;
+    background-color: #edf2f8;
+    color: #243247;
+    min-height: 100vh;
 }
 
+/* Header */
 header {
-    padding: 20px;
     text-align: center;
+    padding: 25px 20px 10px;
 }
 
 header .logo {
     font-size: 40px;
+    margin-bottom: 5px;
 }
 
 header h1 {
-    font-size: 2.5rem;
-    color: #212121;
+    font-size: 2.3rem;
+    margin-bottom: 8px;
 }
 
 header p {
-    font-size: 1.2rem;
-    color: #4e4d4d;
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
 }
 
+
+/* Main Container */
 .container {
-    max-width: 500px;
-    margin: 20px auto 0;
+    width: 90%;
+    max-width: 600px;
+    margin: 0 auto;
 }
 
+/* Search Section */
 .search-section {
-    margin-top: 20px;
+    margin-top: 10px;
 }
 
 .search-form {
-    width: 100%;
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    border-radius: 50px;
+    padding: 5px 15px;
+    box-shadow: 0 4px 15px rgba(29, 53, 87, 0.08);
 }
 
 #search-input {
-    width: 100%;
-    padding: 10px;
-    border-radius: 25px;
+    flex: 1;
+    min-width: 0;
+    padding: 13px 10px;
     border: none;
-    background-color: #ffffff;
+    outline: none;
+    background: transparent;
+    font-size: 1rem;
+    color: #243247;
+}
+
+#search-input::placeholder {
+    color: #94a3b8;
 }
 
 .search-btn {
-    padding: 10px 20px;
-    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     border: none;
-    border-radius: 20px;
+    background: transparent;
+    color: #64748b;
     cursor: pointer;
+    padding: 8px;
+    transition: color 0.2s ease;
 }
 
+.search-btn:hover {
+    color: #1d3557;
+}
+
+
+/* Country Section */
+.country-section {
+    margin-top: 35px;
+    padding-bottom: 40px;
+}
+
+/* Country Card */
 .country-card {
-    margin-top: 20px;
+    overflow: hidden;
     background-color: #ffffff;
-    border-radius: 10px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(29, 53, 87, 0.09);
+    transition: 0.3s ease;
 }
 
+/* Country Flag */
 .country-card img {
+    display: block;
     width: 100%;
-    height: 150px;
+    height: 220px;
     object-fit: cover;
-    border-radius: 10px 10px 0 0;
 }
 
+/* Country Information */
 .country-card .info {
-    padding: 10px;
+    padding: 25px;
+    line-height: 1.8;
+}
+
+.country-card h2 {
+    font-size: 1.7rem;
+    color: #1d3557;
+    margin-bottom: 15px;
+}
+
+.country-card .info p {
+    padding: 9px 0;
+    border-bottom: 1px solid #edf0f5;
+    color: #64748b;
+    font-size: 0.95rem;
+}
+
+.country-card .info p:last-child {
+    border-bottom: none;
+}
+
+.country-card .info strong {
+    color: #243247;
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+
+    header {
+        padding: 35px 15px 25px;
+    }
+
+    header h1 {
+        font-size: 1.9rem;
+    }
+
+    header p {
+        font-size: 0.9rem;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .search-form {
+        gap: 5px;
+    }
+
+    #search-input {
+        padding: 12px;
+        font-size: 0.9rem;
+    }
+
+    .search-btn {
+        padding: 12px 18px;
+        font-size: 0.85rem;
+    }
+
+    .country-card img {
+        height: 170px;
+    }
 }
