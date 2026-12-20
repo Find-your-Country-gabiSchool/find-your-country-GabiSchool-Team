@@ -1,7 +1,7 @@
 
-/* =========================
-   GENERAL RESET
-========================= */
+/* ==================================================
+   1. GENERAL RESET & PAGE
+================================================== */
 
 * {
     margin: 0;
@@ -9,12 +9,8 @@
     box-sizing: border-box;
 }
 
-/* =========================
-   PAGE
-========================= */
-
 body {
-    font-family: 'Arial', sans-serif;
+    font-family: Arial, sans-serif;
     background-color: #edf2f8;
     color: #243247;
     min-height: 100vh;
@@ -22,9 +18,10 @@ body {
     flex-direction: column;
 }
 
-/* =========================
-   NAVBAR
-========================= */
+
+/* ==================================================
+   2. NAVBAR
+================================================== */
 
 .navbar {
     display: flex;
@@ -38,6 +35,7 @@ body {
 .nav-logo h4 {
     font-size: 1.2rem;
     color: #1d3557;
+    font-weight: 700;
 }
 
 .page-list {
@@ -59,40 +57,46 @@ body {
     color: #1d3557;
 }
 
-/* =========================
-   HEADER
-========================= */
+
+/* ==================================================
+   3. HERO / HEADER SECTION
+================================================== */
 
 header {
     text-align: center;
-    padding: 25px 20px 10px;
+    padding: 35px 20px 15px;
 }
 
 header h1 {
     font-size: 2.3rem;
-    margin-bottom: 8px;
+    color: #1d3557;
+    letter-spacing: -1px;
+    line-height: 1.2;
+    margin-bottom: 12px;
 }
 
 header p {
-    margin: 0;
-    font-size: 0.95rem;
-    line-height: 1.5;
+    color: #64748b;
+    font-size: 1rem;
+    line-height: 1.6;
 }
 
-/* =========================
-   MAIN CONTAINER
-========================= */
+
+/* ==================================================
+   4. MAIN CONTAINER
+================================================== */
 
 .container {
     width: 90%;
-    max-width: 600px;
+    max-width: 720px;
     margin: 0 auto;
     flex: 1;
 }
 
-/* =========================
-   SEARCH SECTION
-========================= */
+
+/* ==================================================
+   5. SEARCH SECTION
+================================================== */
 
 .search-section {
     margin-top: 10px;
@@ -105,6 +109,14 @@ header p {
     border-radius: 50px;
     padding: 5px 15px;
     box-shadow: 0 4px 15px rgba(29, 53, 87, 0.08);
+    transition: box-shadow 0.25s ease;
+}
+
+/* Search focus effect */
+
+.search-form:focus-within {
+    box-shadow: 0 0 0 3px rgba(29, 53, 87, 0.12),
+                0 4px 15px rgba(29, 53, 87, 0.08);
 }
 
 #search-input {
@@ -122,6 +134,8 @@ header p {
     color: #94a3b8;
 }
 
+/* Search button */
+
 .search-btn {
     display: flex;
     align-items: center;
@@ -130,40 +144,51 @@ header p {
     background: transparent;
     color: #64748b;
     cursor: pointer;
-    padding: 8px;
-    transition: color 0.2s ease;
+    padding: 9px;
+    border-radius: 50%;
+    transition: all 0.2s ease;
 }
 
 .search-btn:hover {
     color: #1d3557;
+    background-color: #edf2f8;
 }
 
-/* =========================
-   COUNTRY SECTION
-========================= */
+
+/* ==================================================
+   6. COUNTRY RESULT SECTION
+================================================== */
 
 .country-section {
     margin-top: 35px;
     padding-bottom: 40px;
 }
 
-/* =========================
-   COUNTRY CARD
-========================= */
+/* Country card */
 
 .country-card {
     overflow: hidden;
     background-color: #ffffff;
     border-radius: 16px;
     box-shadow: 0 8px 25px rgba(29, 53, 87, 0.09);
-    transition: 0.3s ease;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
 }
+
+/* Hide card when empty */
 
 .country-card:empty {
     display: none;
 }
 
-/* Country Flag */
+/* Card hover */
+
+.country-card:not(:empty):hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(29, 53, 87, 0.13);
+}
+
+/* Country flag */
 
 .country-card img {
     display: block;
@@ -172,7 +197,7 @@ header p {
     object-fit: cover;
 }
 
-/* Country Information */
+/* Country information */
 
 .country-card .info {
     padding: 25px;
@@ -200,9 +225,10 @@ header p {
     color: #243247;
 }
 
-/* =========================
-   FOOTER
-========================= */
+
+/* ==================================================
+   7. FOOTER
+================================================== */
 
 .footer {
     display: grid;
@@ -210,7 +236,7 @@ header p {
     gap: 30px;
     background-color: #1d3557;
     color: #ffffff;
-    padding: 35px 6% 20px;
+    padding: 40px 6% 20px;
     margin-top: auto;
 }
 
@@ -221,7 +247,7 @@ header p {
 
 .footer h3 {
     font-size: 1rem;
-    margin-bottom: 15px;
+    margin-bottom: 18px;
 }
 
 .footer ul {
@@ -229,7 +255,7 @@ header p {
 }
 
 .footer li {
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
 .footer a {
@@ -243,6 +269,8 @@ header p {
     color: #ffffff;
 }
 
+/* Copyright */
+
 .footer p {
     grid-column: 1 / -1;
     text-align: center;
@@ -252,9 +280,39 @@ header p {
     color: #cbd5e1;
 }
 
-/* =========================
-   MOBILE RESPONSIVENESS
-========================= */
+
+/* ==================================================
+   8. KEYBOARD ACCESSIBILITY
+================================================== */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid #457b9d;
+    outline-offset: 3px;
+}
+
+
+/* ==================================================
+   9. TABLET RESPONSIVENESS
+================================================== */
+
+@media (max-width: 768px) {
+
+    .footer {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+
+    .footer .logo {
+        grid-column: 1 / -1;
+    }
+}
+
+
+/* ==================================================
+   10. MOBILE RESPONSIVENESS
+================================================== */
 
 @media (max-width: 600px) {
 
@@ -273,7 +331,7 @@ header p {
     /* Header */
 
     header {
-        padding: 35px 15px 25px;
+        padding: 30px 15px 20px;
     }
 
     header h1 {
@@ -284,7 +342,7 @@ header p {
         font-size: 0.9rem;
     }
 
-    /* Container */
+    /* Main container */
 
     .container {
         width: 92%;
@@ -302,13 +360,25 @@ header p {
     }
 
     .search-btn {
-        padding: 12px;
+        padding: 10px;
     }
 
-    /* Country Card */
+    /* Country card */
+
+    .country-section {
+        margin-top: 28px;
+    }
 
     .country-card img {
         height: 170px;
+    }
+
+    .country-card .info {
+        padding: 20px;
+    }
+
+    .country-card h2 {
+        font-size: 1.45rem;
     }
 
     /* Footer */
@@ -317,9 +387,15 @@ header p {
         grid-template-columns: 1fr;
         text-align: center;
         gap: 25px;
+        padding: 35px 20px 20px;
     }
 
     .footer .logo {
+        grid-column: auto;
         font-size: 1.2rem;
+    }
+
+    .footer p {
+        grid-column: auto;
     }
 }
