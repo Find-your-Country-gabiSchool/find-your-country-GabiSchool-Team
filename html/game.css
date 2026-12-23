@@ -1,0 +1,290 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+   font-family: Arial, Helvetica, sans-serif;
+   background: linear-gradient(135deg, #e0f2fe,#bae6fd);
+   color: #1e293b;
+   min-height: 100vh;
+   text-align: center;
+}
+
+.navbar{
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   padding: 20px 8px;
+   background-color: #0836a1;
+   width: 100%;
+   min-height: 65px;
+}
+
+.nav-logo h4 {
+    font-size: 22px;
+    color: white; 
+
+}
+
+.nav-list{
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-list a{
+    text-decoration: none;
+    color: rgb(247, 249, 250);
+    font-size: 16px;
+    transition: 0.3s;
+}
+.nav-list a:hover{
+    color: #38bdf8;
+}
+
+.hearder{
+    text-align: center;
+    padding: 45px 15px  20px ;
+}
+.hearder h1{
+    font-size: 38px;
+    color: #0f127a;
+    margin-bottom: 12px;
+}
+
+.hearder p{
+    color: #64748b;
+    font-size: 17px;
+}
+.main-section{
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto 50px;
+
+}
+
+.guss-section{
+    text-align: center;
+}
+.guss-section h3{
+    font-size: 25px;
+    margin-bottom: 25px;
+    color: #1e40af;
+}
+
+.Guss-card{
+    background-color: white;
+    padding: 30px;
+    border-radius: 18px;
+    max-width: 600px;
+    margin: auto;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    border: 1px solid #e2e8f0;
+    width: 100%;
+    max-width: 550px;
+
+}
+
+.flag-image{
+    width: 100%;
+    max-width: 350px;
+    height: 200px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 25px;
+    border-radius: 10px;
+    
+    
+}
+
+.guss-form{
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+    align-items: center;
+}
+
+.guss-input{
+    width: 80%;
+    padding: 12px;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 16px;
+    /* outline: none; */
+    /* transition: 0.3s; */
+
+}
+
+.guss-input:focus{
+    border-color: #2563eb;
+    box-shadow: 0 0 5px rgba(37,99,235,0.3);
+}
+
+.submit-btn{
+    padding: 14px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    /* cursor: pointer;
+    transition: 0.3s; */
+}
+
+.submit-btn:hover{
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+
+}
+
+.Try-Another{
+    margin-top: 20px;
+    padding: 13px 20px;
+    background-color: #0f127a;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.Try-Another:hover{
+    background-color: #086af3;
+}
+
+.Hint-btn{
+    margin-top: 20px;
+    margin-left: 10px;
+    padding: 13px 25px;
+    background-color: #dad608;
+    color: #1e293b;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.Hint-btn:hover{
+    background-color: #08ea9f;
+}
+
+.footer{
+    background-color:#1a355b;
+    color: #cbd5e1;
+    padding: 50px 8% 25px;
+    text-align: left;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+
+}
+.footer .logo{
+    font-size: 22px;
+    font-weight: bold;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    text-align: left;
+    gap: 40px;
+    /* margin-bottom: 20px; */
+}
+
+.Contects ul,
+.pages ul{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin:0;
+}
+
+.Contects h4{
+    color: #ffffff;
+    font-size: 18px;
+    margin-bottom: 14px;
+    padding-bottom: 5px;
+    
+}
+
+.footer a{
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.footer a:hover{
+    color: #94a3b8;
+}
+.footer p{
+    margin-top: 25px;
+    color: #b0bcce;
+    width: 100%;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255,0.15);
+    text-align: center;
+    font-size: 13px;
+    
+
+}
+
+@media (max-width: 768px){
+    .navbar{
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+    .nav-list{
+        gap: 20px;
+    }
+    .hearder h1{
+        font-size: 28px;
+    }
+    .Guss-card{
+        padding: 25px 18px;
+    }
+    .flag-image{
+        height: 160px;
+    }
+    .main-section{
+        width: 94%;
+    }
+}
+
+@media ( max-width: 480px){
+
+    .nav-logo h4{
+        font-size: 19px;
+    }
+    .nav-list{
+        gap: 15px;
+    }
+    .hearder h1{
+        font-size: 24px;
+    }
+    .hearder p{
+        font-size: 14px;
+    }
+
+    .Guss-card{
+        padding: 20px 15px;
+    }
+    .try-Another,
+    .hint-btn{
+        width: 100%;
+        margin: 8px 0;
+    }
+    .Contects ul,
+    .pages ul{
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
