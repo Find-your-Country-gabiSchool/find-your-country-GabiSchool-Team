@@ -5,23 +5,14 @@ const searchButton = document.getElementById("search-btn");
 const countryCard = document.getElementById("country-card");
 
 // --- Task 2: REST Countries v5 fetch using local CONFIG ---
-<<<<<<< Updated upstream
-=======
 // Both values live in config.js (which is ignored by git)
->>>>>>> Stashed changes
 const API_URL = CONFIG.API_URL;
 const API_KEY = CONFIG.API_KEY;
 const NOT_AVAILABLE = "N/A";
 let activeController = null;
 
-<<<<<<< Updated upstream
-=======
-/* ---------- Small shared helpers ---------- */
->>>>>>> Stashed changes
-
 const isObject = (value) => Boolean(value) && typeof value === "object";
 
-// Reads several keys from an object that may be null/undefined
 const pick = (source, keys) => keys.map((key) => source?.[key]);
 
 function joinOrNA(items) {
@@ -43,13 +34,6 @@ function setCardMessage(message, type = "status") {
   countryCard.replaceChildren(buildElement("p", message, `search-${type}`));
 }
 
-<<<<<<< Updated upstream
-
-=======
-/* ---------- Response parsing ---------- */
-
-// v5 puts the records under data.objects; the other shapes are kept as fallbacks
->>>>>>> Stashed changes
 function normalizeCountriesPayload(data) {
   const arrayShapes = [
     data,
@@ -75,11 +59,6 @@ function normalizeCountriesPayload(data) {
   return list.filter(isObject);
 }
 
-<<<<<<< Updated upstream
-=======
-/* ---------- Field readers ---------- */
->>>>>>> Stashed changes
-
 function iso2ToFlagEmoji(code) {
   const iso = typeof code === "string" ? code.trim() : "";
   if (!/^[A-Za-z]{2}$/.test(iso)) return "";
@@ -94,8 +73,8 @@ function getCountryName(country) {
     return country.name.trim();
   }
   return (
-    country.names?.common || // v5
-    country.names?.official || // v5
+    country.names?.common ||
+    country.names?.official ||
     country.name?.common ||
     country.name?.official ||
     country.common ||
@@ -110,7 +89,7 @@ function getCountryName(country) {
 
 function getCountryCode(country) {
   return (
-    country.codes?.alpha_2 || // v5
+    country.codes?.alpha_2 ||
     country.cca2 ||
     country.code ||
     country.iso2 ||
@@ -122,9 +101,8 @@ function getFlagUrl(country) {
   const flagObj = isObject(country.flag) ? country.flag : null;
   const flagsObj = isObject(country.flags) ? country.flags : null;
 
-  // Order matters: the first usable URL wins
   const candidates = [
-    ...pick(flagObj, ["url_svg", "url_png"]), // v5
+    ...pick(flagObj, ["url_svg", "url_png"]),
     ...pick(flagsObj, ["svg", "png", "url", "src", "href"]),
     ...pick(flagObj, ["svg", "png", "url", "src", "href", "image", "img"]),
     country.images?.flag?.svg,
@@ -147,7 +125,6 @@ function getFlagUrl(country) {
   return url || "";
 }
 
-// Used only when no flag image URL is available
 function getFlagFallback(country) {
   const isoCode =
     getCountryCode(country) || country.alpha2Code || country.alpha2 || "";
@@ -167,7 +144,7 @@ function getFlagFallback(country) {
 
 function getCapitalText(country) {
   const raw =
-    country.capitals ?? // v5
+    country.capitals ??
     country.capital ??
     country.capitalCity ??
     country.capital_city;
@@ -217,7 +194,6 @@ function getLanguagesText(country) {
   return stringOrNA(raw);
 }
 
-// Array entries include the currency code; object entries do not
 function formatCurrency(item, fields) {
   if (typeof item === "string") return item;
   return pick(item, fields).filter(Boolean).join(" ");
@@ -252,28 +228,16 @@ function getMapUrl(country) {
   );
 }
 
-<<<<<<< Updated upstream
-=======
-/* ---------- Result ranking ---------- */
->>>>>>> Stashed changes
-
 function normalizeText(value) {
   return String(value || "")
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "") // remove accents
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .trim();
 }
 
 const NO_MATCH = 5;
 
-<<<<<<< Updated upstream
-=======
-// Lower score = better match
-// 0 exact name | 1 exact country code (us, usa) | 2 name starts with query
-// 3 a word in the name starts with query | 4 name contains query (3+ letters only)
-// 5 no match
->>>>>>> Stashed changes
 function getMatchScore(country, query) {
   const q = normalizeText(query);
   const common = normalizeText(getCountryName(country));
@@ -303,16 +267,10 @@ function rankCountries(countries, query) {
   const exactMatches = scored.filter((item) => item.score === 0);
   const nameMatches = scored.filter((item) => item.score < NO_MATCH);
 
-  // Exact name wins; otherwise any name match; no name match means no results
   const result = exactMatches.length ? exactMatches : nameMatches;
 
   return result.map((item) => item.country);
 }
-
-<<<<<<< Updated upstream
-=======
-/* ---------- API ---------- */
->>>>>>> Stashed changes
 
 async function fetchCountries(query, signal) {
   const endpoint = `${API_URL}?q=${encodeURIComponent(query)}`;
@@ -332,11 +290,6 @@ async function fetchCountries(query, signal) {
   const data = await response.json();
   return rankCountries(normalizeCountriesPayload(data), query);
 }
-
-<<<<<<< Updated upstream
-=======
-/* ---------- Rendering ---------- */
->>>>>>> Stashed changes
 
 function buildFlagImage(country, countryName, flagUrl) {
   const flag = document.createElement("img");
@@ -408,11 +361,6 @@ function renderCountryCards(countries) {
   countries.forEach((country) => fragment.appendChild(buildCountryCard(country)));
   countryCard.appendChild(fragment);
 }
-
-<<<<<<< Updated upstream
-=======
-/* ---------- Search form ---------- */
->>>>>>> Stashed changes
 
 function setSearchDisabled(isDisabled) {
   if (searchButton) {
