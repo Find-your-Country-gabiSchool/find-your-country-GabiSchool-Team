@@ -1,400 +1,384 @@
-// --- Task 1: Select HTML elements ---
+
+// ==========================================
+// 1. SELECT HTML ELEMENTS
+// ==========================================
+
 const searchForm = document.getElementById("search-form");
 const searchInput = document.getElementById("search-input");
 const searchButton = document.getElementById("search-btn");
 const countryCard = document.getElementById("country-card");
 
-// --- Task 2: REST Countries v5 fetch using local CONFIG ---
-// Both values live in config.js (which is ignored by git)
+
+// ==========================================
+// 2. API CONFIGURATION
+// ==========================================
+
 const API_URL = CONFIG.API_URL;
 const API_KEY = CONFIG.API_KEY;
-const NOT_AVAILABLE = "N/A";
+
 let activeController = null;
 
-const isObject = (value) => Boolean(value) && typeof value === "object";
 
-const pick = (source, keys) => keys.map((key) => source?.[key]);
-
-function joinOrNA(items) {
-  return items.filter(Boolean).join(", ") || NOT_AVAILABLE;
-}
-
-function stringOrNA(value) {
-  return typeof value === "string" && value.trim() ? value : NOT_AVAILABLE;
-}
-
-function buildElement(tag, text = "", className = "") {
-  const element = document.createElement(tag);
-  if (className) element.className = className;
-  element.textContent = text;
-  return element;
-}
+// ==========================================
+// 3. DISPLAY MESSAGES
+// ==========================================
 
 function setCardMessage(message, type = "status") {
-  countryCard.replaceChildren(buildElement("p", message, `search-${type}`));
+    countryCard.replaceChildren();
+
+    const p = document.createElement("p");
+    p.className = `search-${type}`;
+    p.textContent = message;
+
+    countryCard.appendChild(p);
 }
+
+
+// ==========================================
+// 4. NORMALIZE API RESPONSE
+// ==========================================
 
 function normalizeCountriesPayload(data) {
-  const arrayShapes = [
-    data,
-    data?.data?.objects,
-    data?.objects,
-    data?.data,
-    data?.results,
-    data?.countries,
-  ];
+    const list = Array.isArray(data)
+        ? data
+        : data?.data?.objects ||
+          data?.objects ||
+          data?.data ||
+          data?.results ||
+          data?.countries ||
+          [];
 
-  let list = arrayShapes.find(Array.isArray);
-
-  if (!list) {
-    if (isObject(data?.country)) {
-      list = [data.country];
-    } else if (isObject(data) && !data.error) {
-      list = [data];
-    } else {
-      list = [];
-    }
-  }
-
-  return list.filter(isObject);
+    return Array.isArray(list)
+        ? list.filter(item => item && typeof item === "object")
+        : [];
 }
 
-function iso2ToFlagEmoji(code) {
-  const iso = typeof code === "string" ? code.trim() : "";
-  if (!/^[A-Za-z]{2}$/.test(iso)) return "";
 
-  return iso
-    .toUpperCase()
-    .replace(/./g, (ch) => String.fromCodePoint(127397 + ch.charCodeAt(0)));
-}
+// ==========================================
+// 5. GET COUNTRY INFORMATION
+// ==========================================
 
 function getCountryName(country) {
-  if (typeof country.name === "string" && country.name.trim()) {
-    return country.name.trim();
-  }
-  return (
-    country.names?.common ||
-    country.names?.official ||
-    country.name?.common ||
-    country.name?.official ||
-    country.common ||
-    country.official ||
-    country.title ||
-    country.common_name ||
-    country.countryName ||
-    country.country_name ||
-    "Unknown"
-  );
+    return country.names?.common ||
+           country.names?.official ||
+           country.name?.common ||
+           country.name?.official ||
+           country.name ||
+           country.common ||
+           country.official ||
+           "Unknown";
 }
 
-function getCountryCode(country) {
-  return (
-    country.codes?.alpha_2 ||
-    country.cca2 ||
-    country.code ||
-    country.iso2 ||
-    ""
-  );
-}
 
 function getFlagUrl(country) {
-  const flagObj = isObject(country.flag) ? country.flag : null;
-  const flagsObj = isObject(country.flags) ? country.flags : null;
-
-  const candidates = [
-    ...pick(flagObj, ["url_svg", "url_png"]),
-    ...pick(flagsObj, ["svg", "png", "url", "src", "href"]),
-    ...pick(flagObj, ["svg", "png", "url", "src", "href", "image", "img"]),
-    country.images?.flag?.svg,
-    country.images?.flag?.png,
-    country.images?.flag,
-    country.flag_svg,
-    country.flag_png,
-    country.flagUrl,
-    country.flag_url,
-    country.flag,
-  ];
-
-  const urlPattern = /^(https?:\/\/|\/|\.\/|\.\.\/)/i;
-
-  const url = candidates
-    .filter((value) => typeof value === "string")
-    .map((value) => value.trim())
-    .find((value) => urlPattern.test(value));
-
-  return url || "";
+    return country.flag?.url_svg ||
+           country.flag?.url_png ||
+           country.flags?.svg ||
+           country.flags?.png ||
+           "";
 }
+
 
 function getFlagFallback(country) {
-  const isoCode =
-    getCountryCode(country) || country.alpha2Code || country.alpha2 || "";
+    const code = country.codes?.alpha_2 ||
+                 country.cca2 ||
+                 country.code ||
+                 "";
 
-  if (isObject(country.flag)) {
-    const raw =
-      country.flag.emoji || country.flag.symbol || country.flag.text || "";
-    if (raw) return raw;
-  }
+    if (country.flag?.emoji) {
+        return country.flag.emoji;
+    }
 
-  if (typeof country.flag === "string" && country.flag.trim()) {
-    return country.flag.trim();
-  }
+    if (typeof country.flag === "string") {
+        return country.flag;
+    }
 
-  return iso2ToFlagEmoji(isoCode) || isoCode;
+    if (/^[A-Za-z]{2}$/.test(code)) {
+        return code.toUpperCase().replace(/./g, char =>
+            String.fromCodePoint(127397 + char.charCodeAt(0))
+        );
+    }
+
+    return "";
 }
+
 
 function getCapitalText(country) {
-  const raw =
-    country.capitals ??
-    country.capital ??
-    country.capitalCity ??
-    country.capital_city;
+    const capital = country.capitals ?? country.capital;
 
-  if (Array.isArray(raw)) {
-    return joinOrNA(
-      raw.map((item) =>
-        typeof item === "string" ? item : item?.name || item?.city || ""
-      )
-    );
-  }
+    if (Array.isArray(capital)) {
+        return capital.map(item =>
+            typeof item === "string" ? item : item?.name || ""
+        ).filter(Boolean).join(", ") || "N/A";
+    }
 
-  if (isObject(raw)) {
-    return raw.name || raw.city || NOT_AVAILABLE;
-  }
-
-  return raw || NOT_AVAILABLE;
+    return capital || "N/A";
 }
+
 
 function getPopulationText(country) {
-  const raw = country.population ?? country.pop;
+    const population = country.population ?? country.pop;
 
-  if (typeof raw === "number" && Number.isFinite(raw)) {
-    return raw.toLocaleString();
-  }
-  if (typeof raw === "string" && raw.trim() && !Number.isNaN(Number(raw))) {
-    return Number(raw).toLocaleString();
-  }
-  return NOT_AVAILABLE;
+    return typeof population === "number"
+        ? population.toLocaleString()
+        : Number.isFinite(Number(population)) && population !== null
+            ? Number(population).toLocaleString()
+            : "N/A";
 }
+
 
 function getLanguagesText(country) {
-  const raw = country.languages ?? country.language;
+    const languages = country.languages ?? country.language;
 
-  if (Array.isArray(raw)) {
-    return joinOrNA(
-      raw.map((item) =>
-        typeof item === "string" ? item : item?.name || item?.common || ""
-      )
-    );
-  }
+    if (Array.isArray(languages)) {
+        return languages.map(item =>
+            typeof item === "string" ? item : item?.name || ""
+        ).filter(Boolean).join(", ") || "N/A";
+    }
 
-  if (isObject(raw)) {
-    return joinOrNA(Object.values(raw));
-  }
+    if (languages && typeof languages === "object") {
+        return Object.values(languages).join(", ") || "N/A";
+    }
 
-  return stringOrNA(raw);
+    return languages || "N/A";
 }
 
-function formatCurrency(item, fields) {
-  if (typeof item === "string") return item;
-  return pick(item, fields).filter(Boolean).join(" ");
-}
 
 function getCurrenciesText(country) {
-  const raw = country.currencies ?? country.currency;
+    const currencies = country.currencies ?? country.currency;
 
-  if (Array.isArray(raw)) {
-    return joinOrNA(
-      raw.map((item) => formatCurrency(item, ["symbol", "name", "code"]))
-    );
-  }
+    if (Array.isArray(currencies)) {
+        return currencies.map(item =>
+            typeof item === "string"
+                ? item
+                : [item?.symbol, item?.name, item?.code]
+                    .filter(Boolean).join(" ")
+        ).filter(Boolean).join(", ") || "N/A";
+    }
 
-  if (isObject(raw)) {
-    return joinOrNA(
-      Object.values(raw).map((item) => formatCurrency(item, ["symbol", "name"]))
-    );
-  }
+    if (currencies && typeof currencies === "object") {
+        return Object.values(currencies).map(item =>
+            typeof item === "string"
+                ? item
+                : [item?.symbol, item?.name]
+                    .filter(Boolean).join(" ")
+        ).filter(Boolean).join(", ") || "N/A";
+    }
 
-  return stringOrNA(raw);
+    return currencies || "N/A";
 }
+
 
 function getMapUrl(country) {
-  return (
-    country.maps?.googleMaps ||
-    country.maps?.openStreetMaps ||
-    country.googleMaps ||
-    country.google_maps ||
-    country.map_url ||
-    ""
-  );
+    return country.maps?.googleMaps ||
+           country.maps?.openStreetMaps ||
+           country.googleMaps ||
+           country.google_maps ||
+           country.map_url ||
+           "";
 }
 
-function normalizeText(value) {
-  return String(value || "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .trim();
-}
 
-const NO_MATCH = 5;
-
-function getMatchScore(country, query) {
-  const q = normalizeText(query);
-  const common = normalizeText(getCountryName(country));
-  const official = normalizeText(
-    country.names?.official || country.name?.official
-  );
-  const codes = [
-    getCountryCode(country),
-    country.codes?.alpha_3,
-    country.cca3,
-  ].map(normalizeText);
-  const words = `${common} ${official}`.split(/\s+/);
-
-  if (common === q || official === q) return 0;
-  if (codes.includes(q)) return 1;
-  if (common.startsWith(q)) return 2;
-  if (words.some((word) => word.startsWith(q))) return 3;
-  if (q.length >= 3 && (common.includes(q) || official.includes(q))) return 4;
-  return NO_MATCH;
-}
-
-function rankCountries(countries, query) {
-  const scored = countries
-    .map((country) => ({ country, score: getMatchScore(country, query) }))
-    .sort((a, b) => a.score - b.score);
-
-  const exactMatches = scored.filter((item) => item.score === 0);
-  const nameMatches = scored.filter((item) => item.score < NO_MATCH);
-
-  const result = exactMatches.length ? exactMatches : nameMatches;
-
-  return result.map((item) => item.country);
-}
+// ==========================================
+// 6. FETCH COUNTRIES FROM API
+// ==========================================
 
 async function fetchCountries(query, signal) {
-  const endpoint = `${API_URL}?q=${encodeURIComponent(query)}`;
-  const headers = API_KEY ? { Authorization: `Bearer ${API_KEY}` } : {};
 
-  const response = await fetch(endpoint, { headers, signal });
+    const endpoint = `${API_URL}?q=${encodeURIComponent(query)}`;
 
-  if (response.status === 404) {
-    return [];
-  }
+    const headers = {
+        Authorization: `Bearer ${API_KEY}`
+    };
 
-  if (!response.ok) {
-    const details = await response.text().catch(() => "");
-    throw new Error(`Request failed with status ${response.status}: ${details}`);
-  }
+    const response = await fetch(endpoint, {
+        headers,
+        signal
+    });
 
-  const data = await response.json();
-  return rankCountries(normalizeCountriesPayload(data), query);
-}
-
-function buildFlagImage(country, countryName, flagUrl) {
-  const flag = document.createElement("img");
-  flag.className = "country-flag";
-  flag.src = flagUrl;
-  flag.alt =
-    country.flag?.description ||
-    country.flags?.alt ||
-    country.flag?.alt ||
-    `Flag of ${countryName}`;
-  flag.width = 150;
-  flag.loading = "lazy";
-  flag.addEventListener("error", () => flag.remove(), { once: true });
-  return flag;
-}
-
-function buildMapLink(mapUrl) {
-  const mapLink = buildElement("a", "View on Maps", "country-map-link");
-  mapLink.href = mapUrl;
-  mapLink.target = "_blank";
-  mapLink.rel = "noopener noreferrer";
-  return mapLink;
-}
-
-function buildCountryCard(country) {
-  const countryName = getCountryName(country);
-  const flagUrl = getFlagUrl(country);
-  const mapUrl = getMapUrl(country);
-
-  const card = document.createElement("article");
-  card.className = "country-item";
-  card.dataset.code = getCountryCode(country);
-
-  card.append(
-    buildElement("h2", countryName),
-    buildElement("p", `Capital: ${getCapitalText(country)}`),
-    buildElement("p", `Population: ${getPopulationText(country)}`),
-    buildElement("p", `Languages: ${getLanguagesText(country)}`),
-    buildElement("p", `Currencies: ${getCurrenciesText(country)}`)
-  );
-
-  if (flagUrl) {
-    card.prepend(buildFlagImage(country, countryName, flagUrl));
-  } else {
-    const flagFallback = getFlagFallback(country);
-    if (flagFallback) {
-      card.prepend(
-        buildElement("p", `Flag: ${flagFallback}`, "country-flag-fallback")
-      );
+    if (response.status === 404) {
+        return [];
     }
-  }
 
-  if (mapUrl) {
-    card.appendChild(buildMapLink(mapUrl));
-  }
+    if (!response.ok) {
+        throw new Error(`Request failed: ${response.status}`);
+    }
 
-  return card;
+    const data = await response.json();
+
+    return normalizeCountriesPayload(data);
 }
+
+
+// ==========================================
+// 7. DISPLAY COUNTRY CARDS
+// ==========================================
 
 function renderCountryCards(countries) {
-  countryCard.replaceChildren();
 
-  if (!countries.length) {
-    setCardMessage("No matching country found.", "empty");
-    return;
-  }
+    countryCard.replaceChildren();
 
-  const fragment = document.createDocumentFragment();
-  countries.forEach((country) => fragment.appendChild(buildCountryCard(country)));
-  countryCard.appendChild(fragment);
+    if (!countries.length) {
+        setCardMessage("No matching country found.", "empty");
+        return;
+    }
+
+    // Put exact country matches first
+    const query = searchInput.value.trim().toLowerCase();
+
+    countries = [...countries].sort((a, b) => {
+
+        const nameA = String(getCountryName(a)).trim().toLowerCase();
+        const nameB = String(getCountryName(b)).trim().toLowerCase();
+
+        if (nameA === query && nameB !== query) return -1;
+        if (nameB === query && nameA !== query) return 1;
+
+        return nameA.localeCompare(nameB);
+    });
+
+    const fragment = document.createDocumentFragment();
+
+    countries.forEach(country => {
+
+        const countryName = getCountryName(country);
+        const flagUrl = getFlagUrl(country);
+        const mapUrl = getMapUrl(country);
+
+        const card = document.createElement("article");
+        card.className = "country-item";
+
+        const name = document.createElement("h2");
+        name.textContent = countryName;
+
+        const capital = document.createElement("p");
+        capital.textContent = `Capital: ${getCapitalText(country)}`;
+
+        const population = document.createElement("p");
+        population.textContent = `Population: ${getPopulationText(country)}`;
+
+        const languages = document.createElement("p");
+        languages.textContent = `Languages: ${getLanguagesText(country)}`;
+
+        const currencies = document.createElement("p");
+        currencies.textContent = `Currencies: ${getCurrenciesText(country)}`;
+
+        card.append(name, capital, population, languages, currencies);
+
+        // Country flag
+        if (flagUrl) {
+
+            const flag = document.createElement("img");
+
+            flag.className = "country-flag";
+            flag.src = flagUrl;
+            flag.alt = `Flag of ${countryName}`;
+            flag.width = 150;
+            flag.loading = "lazy";
+
+            flag.addEventListener("error", () => flag.remove(), {
+                once: true
+            });
+
+            card.prepend(flag);
+
+        } else {
+
+            const fallback = getFlagFallback(country);
+
+            if (fallback) {
+                const flagText = document.createElement("p");
+
+                flagText.className = "country-flag-fallback";
+                flagText.textContent = `Flag: ${fallback}`;
+
+                card.prepend(flagText);
+            }
+        }
+
+        // Google Maps link
+        if (mapUrl) {
+
+            const mapLink = document.createElement("a");
+
+            mapLink.className = "country-map-link";
+            mapLink.href = mapUrl;
+            mapLink.target = "_blank";
+            mapLink.rel = "noopener noreferrer";
+            mapLink.textContent = "View on Maps";
+
+            card.appendChild(mapLink);
+        }
+
+        fragment.appendChild(card);
+    });
+
+    countryCard.appendChild(fragment);
 }
 
-function setSearchDisabled(isDisabled) {
-  if (searchButton) {
-    searchButton.disabled = isDisabled;
-  }
-}
+
+// ==========================================
+// 8. SEARCH FORM EVENT
+// ==========================================
 
 if (searchForm && searchInput && countryCard) {
-  searchForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
 
-    const query = searchInput.value.trim();
-    if (!query) {
-      setCardMessage("Please enter a country name.", "empty");
-      return;
-    }
+    searchForm.addEventListener("submit", async (event) => {
 
-    if (activeController) {
-      activeController.abort();
-    }
-    activeController = new AbortController();
+        event.preventDefault();
 
-    setCardMessage("Searching...", "loading");
-    setSearchDisabled(true);
+        const query = searchInput.value.trim();
 
-    try {
-      const countries = await fetchCountries(query, activeController.signal);
-      renderCountryCards(countries);
-    } catch (error) {
-      if (error.name === "AbortError") return;
-      console.error("Search API error:", error);
-      setCardMessage("Unable to load country data right now.", "error");
-    } finally {
-      setSearchDisabled(false);
-    }
-  });
+        if (!query) {
+            setCardMessage("Please enter a country name.", "empty");
+            return;
+        }
+
+        // Cancel previous search
+        if (activeController) {
+            activeController.abort();
+        }
+
+        const controller = new AbortController();
+        activeController = controller;
+
+        setCardMessage("Searching...", "loading");
+
+        if (searchButton) {
+            searchButton.disabled = true;
+        }
+
+        try {
+
+            const countries = await fetchCountries(
+                query,
+                controller.signal
+            );
+
+            if (activeController !== controller) return;
+
+            renderCountryCards(countries);
+
+        } catch (error) {
+
+            if (error.name === "AbortError") return;
+
+            console.error("Search API error:", error);
+
+            setCardMessage(
+                "Unable to load country data right now.",
+                "error"
+            );
+
+        } finally {
+
+            if (activeController === controller) {
+                activeController = null;
+
+                if (searchButton) {
+                    searchButton.disabled = false;
+                }
+            }
+        }
+    });
 }
