@@ -17,7 +17,7 @@ body{
    justify-content: space-between;
    align-items: center;
    padding: 20px 8px;
-   background-color: #0836a1;
+   background-color: #003049;
    width: 100%;
    min-height: 65px;
 }
@@ -50,7 +50,7 @@ body{
 }
 .hearder h1{
     font-size: 38px;
-    color: #0f127a;
+    color: #000000;
     margin-bottom: 12px;
 }
 
@@ -71,20 +71,19 @@ body{
 .guss-section h3{
     font-size: 25px;
     margin-bottom: 25px;
-    color: #1e40af;
+    color: #000208;
 }
 
 .Guss-card{
     background-color: white;
     padding: 30px;
     border-radius: 18px;
-    max-width: 600px;
     margin: auto;
     box-shadow: 0 8px 25px rgba(0,0,0,0.1);
     border: 1px solid #e2e8f0;
     width: 100%;
     max-width: 550px;
-
+   
 }
 
 .flag-image{
@@ -95,7 +94,7 @@ body{
     display: block;
     margin: 0 auto 25px;
     border-radius: 10px;
-    
+    order: 1;
     
 }
 
@@ -107,13 +106,14 @@ body{
 }
 
 .guss-input{
-    width: 80%;
-    padding: 12px;
-    border: 2px solid #cbd5e1;
-    border-radius: 10px;
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
     font-size: 16px;
-    /* outline: none; */
-    /* transition: 0.3s; */
+    outline: none;
+    transition: 0.3s;
+    order: 2;
 
 }
 
@@ -123,75 +123,93 @@ body{
 }
 
 .submit-btn{
-    padding: 14px;
+    flex: 1;
+    padding: 13px 20px;
     background-color: #2563eb;
     color: white;
     border: none;
-    border-radius: 10px;
+    border-radius: 8px;
     font-size: 16px;
-    /* cursor: pointer;
-    transition: 0.3s; */
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+    order: 3;
 }
 
 .submit-btn:hover{
-    background-color: #1d4ed8;
-    transform: translateY(-2px);
+    background-color: #2563eb;
+   
 
 }
 
 .Try-Another{
+    width: 100%;
+    margin: 0;
+    padding: 13px 20px;
+    background-color: #e7ecec;
+    color: #334155;
+    border: none;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+    order: 5;
+    
     margin-top: 20px;
     padding: 13px 20px;
-    background-color: #0f127a;
-    color: white;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: 0.3s;
+    background-color: #caccce;
+    color: rgb(66, 70, 71);
+    
 }
 
 .Try-Another:hover{
-    background-color: #086af3;
+    background-color: #c8d0db;
 }
 
 .Hint-btn{
-    margin-top: 20px;
-    margin-left: 10px;
-    padding: 13px 25px;
-    background-color: #dad608;
-    color: #1e293b;
-    border: none;
-    border-radius: 10px;
+    margin: 0;
+    padding: 13px 20px;
+    background-color: #caccce;
+    color: #000308;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
     cursor: pointer;
-    transition: 0.3s;
+    transition: 0.2s;
+    order: 4;
+    margin-top: 20px;
+    background-color: #f8f8f6;
+    color: #1e293b;
+  
 }
 .Hint-btn:hover{
-    background-color: #08ea9f;
+    background-color: #c8d0db;
+    border-color: #cbd5e1;
 }
 
+
+
 .footer{
-    background-color:#1a355b;
+    margin: 0;
+    background-color:#003049;
     color: #cbd5e1;
     padding: 50px 8% 25px;
     text-align: left;
     display: flex;
-    flex-direction: row;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 20px;
+    gap: 30px;
 
 }
 .footer .logo{
     font-size: 22px;
     font-weight: bold;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-start;
-    text-align: left;
-    gap: 40px;
-    /* margin-bottom: 20px; */
+    color: #ffffff;
+    max-width: 280px;
+    
 }
 
 .Contects ul,
@@ -199,38 +217,42 @@ body{
     list-style: none;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    flex-wrap: wrap;
     gap: 12px;
     margin:0;
 }
 
-.Contects h4{
+.Contects h4,.pages h4{
     color: #ffffff;
     font-size: 18px;
     margin-bottom: 14px;
-    padding-bottom: 5px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #38bdf8;
+    display: inline-block;
     
 }
 
 .footer a{
     color: #cbd5e1;
     text-decoration: none;
-    font-size: 14px;
+    font-size: 15px;
     transition: 0.3s;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .footer a:hover{
     color: #94a3b8;
+    padding-left: 4px;
 }
 .footer p{
-    margin-top: 25px;
+    margin-top: 30px;
     color: #b0bcce;
     width: 100%;
     padding-top: 20px;
     border-top: 1px solid rgba(255, 255, 255,0.15);
     text-align: center;
-    font-size: 13px;
+    font-size: 14px;
     
 
 }
