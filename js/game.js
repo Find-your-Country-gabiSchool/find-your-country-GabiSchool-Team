@@ -13,9 +13,9 @@ let randomCountry = null;
 
 // step 3: select elements from the DOM
 const flagImage = document.getElementById("flag-image");
-const gussInput = document.getElementById("guss-input");
+const guessInput = document.getElementById("guess-input");
 const submitBtn = document.getElementById("submit-btn");
-const tryAgainBtn = document.getElementById("Try-another");
+const tryAgainBtn = document.getElementById("Try-Another");
 const hintBtn = document.getElementById("Hint-btn");
 
 
