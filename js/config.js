@@ -1,1 +1,0 @@
-const API_KEY = "rc_live_d461e5a73f254b55a6fdcec026130dfd";
