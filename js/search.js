@@ -29,14 +29,18 @@ async function searchCountry(event) {
     // 4. Show the answer inside the card
     // ${...} puts a value inside the text
     card.innerHTML = `
-        <img src="${country.flag.url_svg}" alt="Flag" style="width: 100%;">
+    <div class="country-item">
+        <img class="country-flag"
+             src="${country.flag.url_svg}"
+             alt="${country.names.common} flag">
         <h2>${country.names.common}</h2>
         <p>Capital: ${country.capitals[0].name}</p>
         <p>Population: ${country.population.toLocaleString()}</p>
         <p>Languages: ${languages}</p>
         <p>Currency: ${country.currencies[0].name}</p>
-        <a href="${country.links.google_maps}" target="_blank">View on Maps</a>
-    `;
+        <a class="country-map-link" href="${country.links.google_maps} "target="_blank"> View on Maps </a>
+    </div>
+`;
 }
 
 // Run searchCountry when the form is submitted (Enter or button)
