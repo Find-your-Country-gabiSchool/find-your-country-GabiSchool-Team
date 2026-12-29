@@ -13,10 +13,7 @@ async function searchCountry(event) {
     });
     let json = await response.json(); 
     let country = json.data.objects[0]; 
-    let languages = "";
-    for (let i = 0; i < country.languages.length; i++) {
-        languages = languages + country.languages[i].name + " ";
-    }
+    let languages = country.languages.map(language => language.name).join(", ");
     card.innerHTML = `
     <div class="country-item">
         <img class="country-flag"
