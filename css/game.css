@@ -125,8 +125,9 @@ body {
 ================================================== */
 
 .Guess-card {
-    display: grid;
-    grid-template-columns: 1fr auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     gap: 10px;
 
     background: var(--white);
@@ -140,9 +141,6 @@ body {
 }
 
 .flag-image {
-    grid-column: 1 / -1;
-    grid-row: 1;
-
     width: 100%;
     max-width: 350px;
     height: 200px;
@@ -158,13 +156,13 @@ body {
 ================================================== */
 
 .guess-form {
-    display: contents;
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 10px;
 }
 
 .guess-input {
-    grid-column: 1 / -1;
-    grid-row: 2;
-
     width: 100%;
     padding: 13px 16px;
     border: 1px solid var(--border);
@@ -193,10 +191,7 @@ body {
 /* SUBMIT GUESS - MOLTEN */
 
 .submit-btn {
-    grid-column: 1;
-    grid-row: 3;
-
-    width: 100%;
+    flex: 1;
     padding: 10px 20px;
     background: var(--molten);
     color: var(--white);
@@ -216,9 +211,6 @@ body {
 /* HINT - LIGHT BLUE */
 
 .Hint-btn {
-    grid-column: 2;
-    grid-row: 3;
-
     margin: 0;
     padding: 10px 14px;
     background: #e8f1f5;
@@ -240,9 +232,6 @@ body {
 /* TRY ANOTHER COUNTRY - CREAM */
 
 .Try-Another {
-    grid-column: 1 / -1;
-    grid-row: 4;
-
     width: 100%;
     margin: 0;
     padding: 10px 20px;
@@ -266,8 +255,9 @@ body {
 ================================================== */
 
 .footer {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
     gap: 30px;
     background: var(--navy);
     color: var(--white);
@@ -276,7 +266,12 @@ body {
     text-align: left;
 }
 
+.footer > div {
+    flex: 1;
+}
+
 .footer .logo {
+    flex: 1.5;
     font-size: 1.3rem;
     font-weight: bold;
 }
@@ -306,7 +301,7 @@ body {
 }
 
 .footer p {
-    grid-column: 1 / -1;
+    width: 100%;
     text-align: center;
     border-top: 1px solid rgba(253, 240, 213, 0.2);
     padding-top: 20px;
@@ -384,13 +379,12 @@ input:focus-visible {
     }
 
     .footer {
-        grid-template-columns: 1fr 1fr;
         gap: 25px;
         padding: 35px 5% 20px;
     }
 
     .footer .logo {
-        grid-column: 1 / -1;
+        flex: 0 0 100%;
     }
 }
 
@@ -462,18 +456,17 @@ input:focus-visible {
     }
 
     .footer {
-        grid-template-columns: 1fr;
+        flex-direction: column;
         text-align: center;
         gap: 22px;
         padding: 30px 20px 18px;
     }
 
     .footer .logo {
-        grid-column: auto;
+        flex: auto;
     }
 
     .footer p {
-        grid-column: auto;
         line-height: 1.6;
     }
 }

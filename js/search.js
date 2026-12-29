@@ -1,5 +1,3 @@
-
-<<<<<<< Updated upstream
 // ==========================================
 // 1. SELECT HTML ELEMENTS
 // ==========================================
@@ -8,12 +6,6 @@ const searchForm = document.getElementById("search-form");
 const searchInput = document.getElementById("search-input");
 const searchButton = document.getElementById("search-btn");
 const countryCard = document.getElementById("country-card");
-=======
-// Get the HTML elements we need, using their id
-const form = document.getElementById("search-form");
-const input = document.getElementById("search-input");
-const card = document.getElementById("country-card");
->>>>>>> Stashed changes
 
 
 // ==========================================
@@ -195,7 +187,7 @@ async function fetchCountries(query, signal) {
     const endpoint = `${API_URL}?q=${encodeURIComponent(query)}`;
 
     const headers = {
-        Authorization: `Bearer ${API_KEY}`
+        Authorization: "Bearer " + API_KEY
     };
 
     const response = await fetch(endpoint, {
