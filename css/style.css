@@ -1,4 +1,3 @@
-
 /* ==================================================
    1. GENERAL RESET & PAGE
 ================================================== */
@@ -166,11 +165,6 @@ header p {
     transform: scale(1.05);
 }
 
-.search-btn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
 
 /* ==================================================
    6. COUNTRY RESULTS
@@ -185,8 +179,6 @@ header p {
     display: none;
 }
 
-/* COUNTRY CARD */
-
 .country-item {
     width: 100%;
     max-width: 540px;
@@ -199,19 +191,14 @@ header p {
     overflow: hidden;
 }
 
-/* COUNTRY FLAG */
-
 .country-flag {
     display: block;
     width: calc(100% + 36px);
-    height: 260px;
+    height: 230px;
     object-fit: cover;
     margin: -18px -18px 15px;
-    padding: 0;
     border-radius: 15px 15px 0 0;
 }
-
-/* COUNTRY NAME */
 
 .country-item h2 {
     display: inline-block;
@@ -222,12 +209,8 @@ header p {
     margin-bottom: 12px;
 }
 
-/* COUNTRY INFORMATION - FOUR LINES */
-
-.country-item > p:not(.country-flag-fallback) {
-    display: block;
+.country-item > p {
     width: 100%;
-    min-height: auto;
     margin: 6px 0;
     padding: 9px 12px;
     border-radius: 8px;
@@ -237,18 +220,6 @@ header p {
     text-align: left;
     line-height: 1.5;
 }
-
-/* FLAG FALLBACK */
-
-.country-flag-fallback {
-    padding: 12px;
-    margin-bottom: 12px;
-    border-radius: 8px;
-    background: var(--cream);
-    color: var(--molten);
-}
-
-/* MAP LINK */
 
 .country-map-link {
     display: inline-block;
@@ -268,37 +239,7 @@ header p {
 
 
 /* ==================================================
-   7. SEARCH MESSAGES
-================================================== */
-
-.search-loading,
-.search-empty,
-.search-error {
-    padding: 15px;
-    margin: 12px 0;
-    border-radius: 9px;
-    text-align: center;
-    font-size: 0.9rem;
-}
-
-.search-loading {
-    background: #e8f1f5;
-    color: var(--navy);
-}
-
-.search-empty {
-    background: var(--cream);
-    color: var(--molten);
-}
-
-.search-error {
-    background: #fbe7e7;
-    color: var(--red);
-}
-
-
-/* ==================================================
-   8. FOOTER
+   7. FOOTER
 ================================================== */
 
 .footer {
@@ -357,20 +298,8 @@ header p {
 
 
 /* ==================================================
-   9. ANIMATIONS & ACCESSIBILITY
+   8. ACCESSIBILITY
 ================================================== */
-
-@keyframes cardAppear {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
 
 a:focus-visible,
 button:focus-visible,
@@ -381,7 +310,7 @@ input:focus-visible {
 
 
 /* ==================================================
-   10. TABLET RESPONSIVENESS
+   9. TABLET RESPONSIVENESS
 ================================================== */
 
 @media (max-width: 768px) {
@@ -422,7 +351,7 @@ input:focus-visible {
 
 
 /* ==================================================
-   11. MOBILE RESPONSIVENESS
+   10. MOBILE RESPONSIVENESS
 ================================================== */
 
 @media (max-width: 600px) {
@@ -456,10 +385,6 @@ input:focus-visible {
         font-size: 0.9rem;
     }
 
-    .container {
-        width: 92%;
-    }
-
     .search-form {
         padding: 4px 10px;
     }
@@ -479,7 +404,6 @@ input:focus-visible {
     }
 
     .country-item {
-        width: 100%;
         padding: 15px;
     }
 
@@ -493,7 +417,7 @@ input:focus-visible {
         font-size: 1.25rem;
     }
 
-    .country-item > p:not(.country-flag-fallback) {
+    .country-item > p {
         font-size: 0.85rem;
         padding: 9px 10px;
     }
@@ -516,7 +440,7 @@ input:focus-visible {
 
 
 /* ==================================================
-   12. SMALL MOBILE SCREENS
+   11. SMALL MOBILE SCREENS
 ================================================== */
 
 @media (max-width: 380px) {

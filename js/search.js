@@ -24,7 +24,7 @@ async function searchCountry(event) {
         <p>Population: ${country.population.toLocaleString()}</p>
         <p>Languages: ${languages}</p>
         <p>Currency: ${country.currencies[0].name}</p>
-        <a class="country-map-link" href="${country.links.google_maps}"target="_blank"> View on Maps </a>
+        <a class="country-map-link" href="${country.links.google_maps} "target="_blank"> View on Maps </a>
     </div>
 `;
 }
