@@ -47,10 +47,19 @@ body {
     box-shadow: 0 3px 12px rgba(0, 48, 73, 0.15);
 }
 
-.nav-logo h4 {
+.nav-logo a {
     font-size: 1.2rem;
     color: var(--white);
     font-weight: 700;
+    text-decoration: none;
+    color: var(--cream);
+    font-size: 1.3rem;
+    font-weight: 700;
+    transition: color 0.2s ease;
+}
+
+.nav-logo a:hover {
+    color: var(--steel);
 }
 
 .nav-list {
@@ -63,8 +72,8 @@ body {
 .nav-list a {
     text-decoration: none;
     color: var(--cream);
-    font-size: 0.95rem;
-    font-weight: 600;
+    font-size: 1.1rem;
+    font-weight: 700;
     transition: color 0.2s ease;
 }
 
