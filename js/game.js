@@ -19,7 +19,6 @@ const submitBtn = document.getElementById("submit-btn");
 const tryAgainBtn = document.getElementById("Try-Another");
 const hintBtn = document.getElementById("Hint-btn");
 const Feedback = document.getElementById("feedback");
-const guss = guessInput.value.trim().toLowerCase();
 const ipBtn = document.getElementById("ip-btn");
 
 

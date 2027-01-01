@@ -13,7 +13,7 @@ async function searchCountry(event) {
     card.textContent = "Loading..."; // shown while we wait
 
     // 2. Ask the API and wait for the answer
-    // encodeURIComponent makes spaces and symbols safe in a web address
+    const API_KEY = "rc_live_d461e5a73f254b55a6fdcec026130dfd";
     let response = await fetch("https://api.restcountries.com/countries/v5?q=" + encodeURIComponent(text), {
         headers: { Authorization: "Bearer " + API_KEY } // send our key
     });
